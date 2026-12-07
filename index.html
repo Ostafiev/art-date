@@ -30,6 +30,16 @@ section .sub{color:var(--muted);margin-bottom:48px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
 .tile .ph{aspect-ratio:4/5;margin-bottom:14px}
 .tile h3{font-size:24px}.tile small{color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+#exhibitions{background:#fff}
+#exhibitions .eyebrow{margin-bottom:14px}
+#exhibitions h2{margin-bottom:48px}
+.list{border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:140px 1fr auto;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ev:hover .t{text-decoration:underline;text-underline-offset:6px}
+.ev .d{font-family:'Cormorant Garamond',serif;font-size:34px}
+.ev .t{font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.2}
+.ev .c{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.ev .tag{border:1px solid var(--line);border-radius:20px;padding:5px 16px;font-size:12px;color:var(--muted);white-space:nowrap}
 footer{padding:40px 6vw;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center}
 .modal{display:none;position:fixed;inset:0;background:rgba(28,27,25,.45);z-index:10;align-items:center;justify-content:center;padding:20px}
 .modal.on{display:flex}
@@ -41,7 +51,7 @@ footer{padding:40px 6vw;border-top:1px solid var(--line);color:var(--muted);font
 .box input,.box select{width:100%;padding:14px;border:1px solid var(--line);background:#fff;font:inherit;margin-bottom:12px}
 .box .btn{width:100%;margin-top:6px}
 .err{color:#a33;font-size:12px;min-height:18px;margin-bottom:6px}
-@media(max-width:800px){.hero{grid-template-columns:1fr}nav a{margin-left:16px;font-size:10px}.logo{font-size:20px}}
+@media(max-width:800px){.hero{grid-template-columns:1fr}nav a{margin-left:16px;font-size:10px}.logo{font-size:20px}.ev{grid-template-columns:1fr;gap:8px}.ev .tag{justify-self:start}}
 </style>
 </head>
 <body>
@@ -60,8 +70,13 @@ footer{padding:40px 6vw;border-top:1px solid var(--line);color:var(--muted);font
 </div>
 <section id="works"><h2>Работы</h2><p class="sub">Авторские портфолио художников</p>
 <div class="grid"><div class="tile"><div class="ph"></div><h3>Название работы</h3><small>Художник · Город</small></div><div class="tile"><div class="ph"></div><h3>Название работы</h3><small>Художник · Город</small></div><div class="tile"><div class="ph"></div><h3>Название работы</h3><small>Художник · Город</small></div><div class="tile"><div class="ph"></div><h3>Название работы</h3><small>Художник · Город</small></div></div></section>
-<section id="exhibitions"><h2>Выставки и опен-коллы</h2><p class="sub">Актуальные заявки, конкурсы и резиденции</p>
-<div class="grid"><div class="tile"><div class="ph"></div><h3>Открытый call</h3><small>Дедлайн · Город</small></div><div class="tile"><div class="ph"></div><h3>Групповая выставка</h3><small>Даты · Город</small></div><div class="tile"><div class="ph"></div><h3>Резиденция</h3><small>Даты · Город</small></div></div></section>
+<section id="exhibitions"><div class="eyebrow">Календарь</div><h2>Выставки и опен-коллы</h2>
+<div class="list">
+<div class="ev" onclick="openAuth('register')"><div class="d">14 дек</div><div><div class="t">Открытый показ «Уральский свет»</div><div class="c">Екатеринбург</div></div><div class="tag">Опен-колл · до 10 дек</div></div>
+<div class="ev" onclick="openAuth('register')"><div class="d">20 дек</div><div><div class="t">Групповая выставка молодых авторов</div><div class="c">Москва</div></div><div class="tag">Куратор ищет авторов</div></div>
+<div class="ev" onclick="openAuth('register')"><div class="d">12 янв</div><div><div class="t">Резиденция «Волга»</div><div class="c">Казань</div></div><div class="tag">Резиденция · грант</div></div>
+<div class="ev" onclick="openAuth('register')"><div class="d">25 янв</div><div><div class="t">Ярмарка «Тираж»</div><div class="c">Санкт-Петербург</div></div><div class="tag">Ярмарка</div></div>
+</div></section>
 <section id="curators"><h2>Кураторы и менторы</h2><p class="sub">Найдите партнёра для вашего проекта</p>
 <div class="grid"><div class="tile"><div class="ph"></div><h3>Имя Фамилия</h3><small>Куратор · Город</small></div><div class="tile"><div class="ph"></div><h3>Имя Фамилия</h3><small>Ментор · Город</small></div><div class="tile"><div class="ph"></div><h3>Название галереи</h3><small>Галерея · Город</small></div></div></section>
 <footer>© Art Date</footer>
