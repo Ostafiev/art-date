@@ -3,51 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Art Date — сообщество художников и кураторов</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Art Date — сообщество художников и кураторов России</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1c1b19;--muted:#7a756d;--bg:#faf8f4;--line:#e6e1d8}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{font-family:Montserrat,sans-serif;font-weight:300;color:var(--ink);background:var(--bg);line-height:1.7}
-h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:300;letter-spacing:.01em}
-header{display:flex;justify-content:space-between;align-items:center;padding:28px 6vw}
-.logo{font-family:'Cormorant Garamond',serif;font-size:26px}
-nav a{margin-left:28px;color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.hero{text-align:center;padding:12vh 6vw 10vh}
-.hero h1{font-size:clamp(40px,7vw,84px);line-height:1.1}
-.hero p{max-width:560px;margin:28px auto 40px;color:var(--muted)}
-.btn{display:inline-block;padding:14px 38px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:.3s}
-.btn:hover{background:var(--ink);color:var(--bg)}
-section{padding:9vh 6vw;border-top:1px solid var(--line)}
-section>h2{text-align:center;font-size:clamp(30px,4vw,46px);margin-bottom:56px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px;max-width:1100px;margin:auto}
-.card h3{font-size:26px;margin-bottom:10px}
-.card p{color:var(--muted);font-size:14px}
-footer{text-align:center;padding:48px 6vw;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:300}
+header{display:flex;justify-content:space-between;align-items:center;padding:0 6vw;height:88px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:.3em;text-transform:uppercase}
+nav a{margin-left:34px;color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:6vw;align-items:center;padding:10vh 6vw;min-height:80vh}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+.hero h1{font-size:clamp(44px,6vw,86px);line-height:1.08}
+.hero p{max-width:460px;color:var(--muted);margin:28px 0 36px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:18px 40px;border:1px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.ph{background:linear-gradient(135deg,#e6d9c6,#ad967a)}
+.hero .ph{aspect-ratio:4/5;width:100%}
+section{padding:10vh 6vw;border-top:1px solid var(--line)}
+section h2{font-size:clamp(32px,4vw,52px);margin-bottom:12px}
+section .sub{color:var(--muted);margin-bottom:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.tile .ph{aspect-ratio:4/5;margin-bottom:14px}
+.tile h3{font-size:24px}.tile small{color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+footer{padding:40px 6vw;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center}
+.modal{display:none;position:fixed;inset:0;background:rgba(28,27,25,.45);z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.box{background:var(--bg);width:100%;max-width:420px;padding:40px 36px;position:relative}
+.box .x{position:absolute;top:14px;right:18px;cursor:pointer;font-size:22px;color:var(--muted)}
+.tabs{display:flex;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.tabs span{flex:1;text-align:center;padding:12px 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.tabs span.on{color:var(--ink);border-bottom:1px solid var(--ink);margin-bottom:-1px}
+.box input,.box select{width:100%;padding:14px;border:1px solid var(--line);background:#fff;font:inherit;margin-bottom:12px}
+.box .btn{width:100%;margin-top:6px}
+.err{color:#a33;font-size:12px;min-height:18px;margin-bottom:6px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}nav a{margin-left:16px;font-size:10px}.logo{font-size:20px}}
 </style>
 </head>
 <body>
-<header><div class="logo">Art Date</div>
-<nav><a href="#about">О проекте</a><a href="#roles">Для кого</a><a href="app.html">Войти</a></nav></header>
+<header>
+<div class="logo">Art Date</div>
+<nav><a href="#works">Работы</a><a href="#exhibitions">Выставки</a><a href="#curators">Кураторы</a><a id="loginLink" onclick="openAuth('login')">Войти</a></nav>
+</header>
 <div class="hero">
-<h1>Найдите тех,<br>с кем рождается искусство</h1>
-<p>Площадка для художников, кураторов, менторов и галерей: портфолио, поиск сотрудничества, выставки и опен-коллы в одном месте.</p>
-<a class="btn" href="app.html">Присоединиться</a>
+<div>
+<div class="eyebrow">Сообщество художников и кураторов России</div>
+<h1>Искусство начинается<br>со встречи</h1>
+<p>Показывайте работы, находите кураторов, менторов и выставки в вашем городе.</p>
+<div class="btns"><button class="btn pri" onclick="openAuth('register')">Создать профиль</button><a class="btn" href="#exhibitions">Найти выставку</a></div>
 </div>
-<section id="about"><h2>Что внутри</h2>
-<div class="grid">
-<div class="card"><h3>Портфолио</h3><p>Покажите работы и расскажите о практике в аккуратной авторской витрине.</p></div>
-<div class="card"><h3>Матчинг</h3><p>Подбор коллабораций по интересам, технике и городу: художник и куратор, автор и ментор.</p></div>
-<div class="card"><h3>Выставки и опен-коллы</h3><p>Актуальные заявки, конкурсы и резиденции с удобным откликом.</p></div>
-</div></section>
-<section id="roles"><h2>Для кого</h2>
-<div class="grid">
-<div class="card"><h3>Художники</h3><p>Находите площадки, партнёров и первую аудиторию.</p></div>
-<div class="card"><h3>Кураторы</h3><p>Собирайте проекты и открывайте новые имена.</p></div>
-<div class="card"><h3>Менторы</h3><p>Делитесь опытом и поддерживайте начинающих авторов.</p></div>
-<div class="card"><h3>Галереи</h3><p>Публикуйте открытые заявки и находите художников.</p></div>
-</div></section>
-<footer>© Art Date · Telegram Mini App скоро</footer>
+<div class="ph"></div>
+</div>
+<section id="works"><h2>Работы</h2><p class="sub">Авторские портфолио художников</p>
+<div class="grid"><div class="tile"><div class="ph"></div><h3>Название работы</h3><small>Художник · Город</small></div><div class="tile"><div class="ph"></div><h3>Название работы</h3><small>Художник · Город</small></div><div class="tile"><div class="ph"></div><h3>Название работы</h3><small>Художник · Город</small></div><div class="tile"><div class="ph"></div><h3>Название работы</h3><small>Художник · Город</small></div></div></section>
+<section id="exhibitions"><h2>Выставки и опен-коллы</h2><p class="sub">Актуальные заявки, конкурсы и резиденции</p>
+<div class="grid"><div class="tile"><div class="ph"></div><h3>Открытый call</h3><small>Дедлайн · Город</small></div><div class="tile"><div class="ph"></div><h3>Групповая выставка</h3><small>Даты · Город</small></div><div class="tile"><div class="ph"></div><h3>Резиденция</h3><small>Даты · Город</small></div></div></section>
+<section id="curators"><h2>Кураторы и менторы</h2><p class="sub">Найдите партнёра для вашего проекта</p>
+<div class="grid"><div class="tile"><div class="ph"></div><h3>Имя Фамилия</h3><small>Куратор · Город</small></div><div class="tile"><div class="ph"></div><h3>Имя Фамилия</h3><small>Ментор · Город</small></div><div class="tile"><div class="ph"></div><h3>Название галереи</h3><small>Галерея · Город</small></div></div></section>
+<footer>© Art Date</footer>
+<div class="modal" id="m" onclick="if(event.target==this)closeAuth()"><div class="box">
+<span class="x" onclick="closeAuth()">×</span>
+<div class="tabs"><span id="tl" onclick="tab('login')">Вход</span><span id="tr" onclick="tab('register')">Регистрация</span></div>
+<div id="reg"><input id="rn" placeholder="Имя"><select id="rr"><option>Художник</option><option>Куратор</option><option>Ментор</option><option>Галерея</option></select></div>
+<input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Пароль (от 6 символов)">
+<div class="err" id="er"></div>
+<button class="btn pri" id="go" onclick="submitAuth()">Войти</button>
+</div></div>
+<script>
+let mode='login';
+const get=()=>JSON.parse(localStorage.getItem('ad_user')||'null');
+function tab(t){mode=t;reg.style.display=t=='register'?'block':'none';tl.className=t=='login'?'on':'';tr.className=t=='register'?'on':'';go.textContent=t=='login'?'Войти':'Создать профиль';er.textContent=''}
+function openAuth(t){if(get()){location.href='app.html';return}m.classList.add('on');tab(t)}
+function closeAuth(){m.classList.remove('on')}
+function submitAuth(){
+const e=em.value.trim(),p=pw.value;
+if(!/^\S+@\S+\.\S+$/.test(e)){er.textContent='Введите корректный email';return}
+if(p.length<6){er.textContent='Пароль — минимум 6 символов';return}
+if(mode=='register'){if(!rn.value.trim()){er.textContent='Введите имя';return}
+localStorage.setItem('ad_user',JSON.stringify({name:rn.value.trim(),role:rr.value,email:e}))}
+else{const u=get()||{};if(u.email!==e){er.textContent='Аккаунт не найден. Сначала зарегистрируйтесь';return}}
+location.href='app.html'}
+if(get()){loginLink.textContent='Кабинет';loginLink.onclick=()=>location.href='app.html'}
+</script>
 </body>
 </html>
