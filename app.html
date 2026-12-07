@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Art Date</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1b19;--muted:#7a756d;--bg:#faf8f4;--line:#e6e1d8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,sans-serif;font-weight:300;color:var(--ink);background:var(--bg);max-width:480px;margin:auto;min-height:100vh;padding-bottom:76px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:300}
+header{padding:22px 20px 8px;font-family:'Cormorant Garamond',serif;font-size:26px;text-align:center}
+.view{display:none;padding:12px 20px}.view.on{display:block}
+.card{border:1px solid var(--line);background:#fff;padding:26px 22px;text-align:center}
+.ph{height:220px;background:linear-gradient(135deg,#e9e3d8,#d9d0c0);margin-bottom:20px}
+.card h2{font-size:32px}.role{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:4px 0 12px}
+.card p{font-size:14px;color:var(--muted)}
+.tags{margin-top:12px}.tags span{display:inline-block;border:1px solid var(--line);padding:3px 10px;margin:3px;font-size:11px}
+.row{display:flex;gap:12px;margin-top:18px}
+button{flex:1;padding:13px;border:1px solid var(--ink);background:none;font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+.item{padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.item b{font-weight:500}.item small{display:block;color:var(--muted)}
+.msgs{display:flex;flex-direction:column;gap:8px;margin:14px 0;min-height:200px}
+.m{max-width:80%;padding:10px 14px;font-size:14px;border:1px solid var(--line);background:#fff}
+.m.me{align-self:flex-end;background:var(--ink);color:var(--bg)}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);font:inherit;background:#fff;margin:6px 0 12px}
+label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;display:flex;background:var(--bg);border-top:1px solid var(--line)}
+nav a{flex:1;text-align:center;padding:20px 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+nav a.on{color:var(--ink);border-top:2px solid var(--ink);margin-top:-1px}
+</style>
+</head>
+<body>
+<header>Art Date</header>
+<div id="match" class="view on"></div>
+<div id="chats" class="view"></div>
+<div id="me" class="view">
+<h2 style="font-size:32px;margin-bottom:14px">Личный кабинет</h2>
+<label>Имя</label><input id="n" placeholder="Ваше имя">
+<label>Роль</label><input id="r" placeholder="Художник, куратор, ментор, галерея">
+<label>О себе</label><textarea id="a" rows="4" placeholder="Практика, техники, город"></textarea>
+<div class="row"><button class="pri" onclick="save()">Сохранить</button></div>
+<p id="ok" style="margin-top:12px;font-size:13px;color:var(--muted)"></p>
+</div>
+<nav><a class="on" data-v="match">Матчинг</a><a data-v="chats">Чаты</a><a data-v="me">Кабинет</a></nav>
+<script>
+const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand()}
+const people=[
+{n:'Анна Волкова',r:'Куратор',c:'Москва',t:['современное искусство','инсталляция'],a:'Ищу художников для групповой выставки на весну.'},
+{n:'Илья Морозов',r:'Художник',c:'Санкт-Петербург',t:['живопись','масло'],a:'Пишу городские пейзажи, открыт к резиденциям.'},
+{n:'Марина Лебедева',r:'Ментор',c:'Казань',t:['портфолио','карьера'],a:'Помогаю начинающим авторам собрать портфолио.'}];
+let i=0;const chats=[];
+function show(){const p=people[i%people.length];
+document.getElementById('match').innerHTML='<div class="card"><div class="ph"></div><h2>'+p.n+'</h2><div class="role">'+p.r+' · '+p.c+'</div><p>'+p.a+'</p><div class="tags">'+p.t.map(x=>'<span>'+x+'</span>').join('')+'</div><div class="row"><button onclick="next()">Пропустить</button><button class="pri" onclick="like()">Сотрудничать</button></div></div>'}
+function next(){i++;show()}
+function like(){const p=people[i%people.length];if(!chats.find(c=>c.n==p.n))chats.push({n:p.n,r:p.r,m:[{t:'Здравствуйте! Рада нашей взаимной заинтересованности.'}]});next();view('chats')}
+function list(){const e=document.getElementById('chats');if(!chats.length){e.innerHTML='<p style="color:var(--muted);padding:30px 0">Пока нет диалогов. Начните с матчинга.</p>';return}
+e.innerHTML=chats.map((c,k)=>'<div class="item" onclick="open_('+k+')"><b>'+c.n+'</b><small>'+c.r+'</small></div>').join('')}
+function open_(k){const c=chats[k],e=document.getElementById('chats');
+e.innerHTML='<div class="role" style="cursor:pointer" onclick="list()">← Назад</div><h3 style="font-size:26px">'+c.n+'</h3><div class="msgs">'+c.m.map(x=>'<div class="m '+(x.me?'me':'')+'">'+x.t+'</div>').join('')+'</div><input id="in" placeholder="Сообщение"><div class="row"><button class="pri" onclick="send('+k+')">Отправить</button></div>'}
+function send(k){const v=document.getElementById('in').value.trim();if(v){chats[k].m.push({t:v,me:1});open_(k)}}
+function save(){localStorage.setItem('ad',JSON.stringify({n:n.value,r:r.value,a:a.value}));ok.textContent='Сохранено'}
+const d=JSON.parse(localStorage.getItem('ad')||'{}');n.value=d.n||'';r.value=d.r||'';a.value=d.a||'';
+function view(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==v));document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.dataset.v==v));if(v=='chats')list()}
+document.querySelectorAll('nav a').forEach(x=>x.onclick=()=>view(x.dataset.v));
+show();
+</script>
+</body>
+</html>
